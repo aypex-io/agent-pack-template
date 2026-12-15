@@ -61,8 +61,9 @@ instead.
   lists. For any other service, ask the operator what exists.
 - **`budget`**: size it to the change. The template's 200 turns, `3h` and `$40`
   suit a large change. A small one needs far less, such as 60 turns, `60m` and
-  `$5`. The run stops at whichever limit it reaches first, and the spend is
-  charged to the customer's own model account.
+  `$5`. The run stops at whichever limit it reaches first. The dollar cap
+  covers the whole run, and a revision gets its own. The spend is charged to
+  the customer's own model account.
 - **`docs`**: only if the agent needs company docs from the customer's docs
   repo. Pin a full 40-character commit SHA on the docs repo's default branch,
   and list only the paths the work needs.
