@@ -263,6 +263,19 @@ refused.
 - **Workflows:** the agent can't change `.github/workflows/`.
 - **Budgets:** each pack sets its own limits on spending, turns and time.
 
+## What we keep
+
+- **A record of each run, for 30 days:** the agent's transcript, its log and its result, in
+  private storage that only Aypex can read. A transcript can hold anything the agent read in
+  your repos. We use it to find out what happened in a run, and it's deleted after 30 days.
+- **A failed run's workspace, for 14 days:** it includes the copy of your target repo and any
+  pinned docs. We keep it to look into the failure. A successful run's workspace is deleted as
+  soon as the run finishes.
+
+We can't take a secret back out of a transcript, so don't keep secrets in the repos you
+select. If a path has to stay private, list it in the pack's `deny_paths`: the agent never
+gets those files.
+
 ## Removing it
 
 Tell Aypex, so it can remove your registration and any stored secrets. Then uninstall the
